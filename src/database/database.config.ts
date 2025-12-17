@@ -23,4 +23,12 @@ export const databaseConfig: SequelizeModuleOptions = {
 
   // Mostra SQL no console
   logging: console.log,
+
+  // SSL configuration for Supabase
+  dialectOptions: {
+    ssl: (process.env.DB_HOST?.includes('supabase.co') || process.env.DB_HOST?.includes('pooler.supabase.com')) ? {
+      require: true,
+      rejectUnauthorized: false
+    } : false
+  }
 };
